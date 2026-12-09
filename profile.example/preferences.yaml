@@ -1,0 +1,47 @@
+# Search and application preferences. Read by the gate and by the risk gate.
+# A fictional example: copy this folder to profile/ and replace it with your own.
+# Facts about the user live in facts.yaml; this file is about what they want.
+
+target_roles:            # in order of fit
+  - AI Engineer / LLM Engineer / Applied AI Engineer (LLM pipelines, RAG, evals, cost control)
+  - Backend engineer with LLM focus
+  - ML Engineer (LLMs and data; not research)
+
+seniority:
+  include: [middle, senior]
+  exclude: [intern, junior, head, director, principal, staff, vp]
+
+work_format:
+  remote_only: true        # except relocation_ok below
+  must_allow_work_from: Portugal
+  relocation_ok: [Spain]   # office or relocation roles are fine only in these countries
+  contract_forms_ok: [contractor, B2B]
+  location_rules:          # how the gate reads location lines
+    - A remote role open to the EU or to Europe counts as possible from Portugal.
+    - A remote role with no country or citizenship restriction in the posting counts as possible from Portugal.
+  # Otherwise the gate marks unclear when the posting does not say whether Portugal is allowed.
+
+stack:
+  languages_ok: [Python, TypeScript, SQL]
+  # The role's main programming language must be one of these; SQL next to another main
+  # language (e.g. PHP + PostgreSQL) does not count.
+
+excluded_industries:     # checked by the gate on the full description
+  - gambling
+  - betting
+  - casino
+  - adult
+
+time_zones:
+  comfortable: [Europe]
+
+compensation:            # working estimates, not fixed demands; never put numbers in letters without explicit approval
+  usd_monthly_fulltime: {min: 5000, max: 7000, ask: 6000}
+
+languages_for_applications: [en, ru]   # match the posting's language
+
+submission:
+  daily_cap: 10
+  auto_submit_enabled:     # flipped per channel after calibration
+    email: false
+    ats_form: false

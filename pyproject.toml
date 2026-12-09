@@ -1,0 +1,86 @@
+[project]
+name = "job-triage"
+version = "0.1.0"
+description = "Job triage pipeline: filters job posts with keywords and an LLM gate, asks a human in Telegram when unsure, drafts grounded cover letters."
+authors = [
+    { name = "Kseymur" }
+]
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "aiogram>=3.31.0",
+    "alembic>=1.20.1",
+    "apscheduler>=3.11.3",
+    "httpx>=0.28.1",
+    "jinja2>=3.1.6",
+    "langgraph>=1.2.20",
+    "langgraph-checkpoint-postgres>=3.2.0",
+    "litellm>=1.109.1",
+    "playwright>=1.65.1",
+    "psycopg[binary]>=3.3.8",
+    "pydantic-settings>=2.16.2",
+    "pyyaml>=6.0.3",
+    "sqlalchemy>=2.1.8",
+    "structlog>=26.1.0",
+    "telethon>=1.45.0",
+    "trafilatura>=2.3.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.4.1.post1",
+    "ruff>=0.17.4",
+    "types-pyyaml>=6.0.12.20261103",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Python only: docs and skills are hand-written Markdown, not formatter output.
+include = ["*.py", "*.pyi"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+# Cyrillic text is expected (Russian postings, legal forms); "ambiguous character" is noise here.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+asyncio_mode = "auto"  # async tests (bot) run without a decorator
+asyncio_default_fixture_loop_scope = "function"
+
+
+[tool.alembic]
+# The database URL comes from Settings (DATABASE_URL), see db/migrations/env.py.
+script_location = "%(here)s/src/job_triage/db/migrations"
+file_template = "%%(year)d%%(month).2d%%(day).2d_%%(rev)s_%%(slug)s"
+
+# Format and lint every newly generated migration.
+[[tool.alembic.post_write_hooks]]
+name = "ruff_format"
+type = "module"
+module = "ruff"
+options = "format REVISION_SCRIPT_FILENAME"
+
+[[tool.alembic.post_write_hooks]]
+name = "ruff_fix"
+type = "module"
+module = "ruff"
+options = "check --fix --unsafe-fixes REVISION_SCRIPT_FILENAME"
+
+# Telethon and APScheduler 3 ship without types.
+[[tool.mypy.overrides]]
+module = ["telethon.*", "apscheduler.*"]
+ignore_missing_imports = true

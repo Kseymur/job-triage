@@ -1,0 +1,15 @@
+{
+  "example_jobs": [
+    {"id": 1201, "date": "2026-11-05T09:12:00+00:00",
+     "text": "#вакансия #remote #middle\n\n**AI-инженер (LLM, RAG)** в ООО «Нейро Лаб»\n\nФормат: удалёнка, можно из любой страны\nЗП: 250–350 тыс. ₽\n\nЗадачи:\n— RAG-пайплайны на Python\n— оценка качества ответов LLM\n\n[Откликнуться](https://jobs.example.com/neurolab/ai-engineer) или @recruiter"},
+    {"id": 1202, "date": "2026-11-05T11:40:00+00:00", "text": ""},
+    {"id": 1203, "date": "2026-11-06T08:00:00+00:00",
+     "text": "Подписывайтесь на наш канал с резюме: @cv_channel 🚀"}
+  ],
+  "remote_ai_jobs": [
+    {"id": 88, "date": "2026-11-06T15:30:00+00:00",
+     "text": "Applied LLM Engineer @ Brightwave FZ-LLC\nRemote (worldwide), B2B contract\nStack: Python, LangGraph, evals\nApply: hr@example.com"},
+    {"id": 89, "date": "2026-11-07T10:00:00+00:00",
+     "text": "Две вакансии в одном посте:\n1) Senior Python Developer (AI) — удалённо\n2) Junior Data Analyst — офис, Москва\nПисать @recruiter"}
+  ]
+}

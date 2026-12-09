@@ -1,0 +1,95 @@
+# Keyword filter (stage 1, no LLM). This file owns the rules and lists; filters/keywords.py implements them.
+# Design choices:
+# - Keywords only drop clear misses; hybrid, relocation and unstated work format are left to the gate.
+# - Source-level filters run first (e.g. the hh.ru and LinkedIn saved searches behind the alert emails filter on remote).
+# - Industry is not keyword-based: titles rarely show it, so the gate checks the full description
+#   against profile/preferences.yaml#excluded_industries.
+# Stage 0, Telegram posts before the extract LLM call: a post goes to the LLM only if its full
+#   text matches title.role_any or description.ai_any. Stop lists are not applied here (one post
+#   may hold several vacancies; stops run per title after extract). 
+# Matching rules (implemented in src/job_triage/filters/keywords.py):
+# - case-insensitive; "ё" normalized to "е"
+# - entries are regular expressions; write \b for word boundaries
+# - Russian words are matched by stem (e.g. "удал" catches "удалённо", "удаленка")
+# Negative examples: out-of-scope titles, hand-written cases in tests/test_keywords.py:
+#   stopped: "AI Engineer Intern", "Junior LLM Developer", "Backend Developer (Junior / Middle)",
+#            "SEO Specialist (AI tools)"
+#   miss:    "Data Scientist", "No-Code Automation Engineer"
+#   passes, but the gate must reject it: "ML Engineer (NLP), online casino" - industry is not keyword-based
+
+title:
+  role_any:                     # at least one must match the title
+    - '\bai\b'                  # standalone "AI", also "AI-разработчик", "AI-first"
+    - '\bllm'
+    - '\bgen\s?ai\b'
+    - 'generative ai'
+    - 'applied ai'
+    - '\bml\b'
+    - 'machine learning'
+    - '\bmlops\b'
+    - '\bllmops\b'
+    - '\bnlp\b'
+    - 'prompt engineer'
+    - '\bagent'                 # agents, agentic
+    - '\brag\b'
+    - 'artificial intelligence'
+    - '\bии\b'
+    - 'нейросет'
+    - 'машинного обучения'
+    - 'промпт'
+
+  backend_with_ai:              # title matches one of these AND description matches description.ai_any
+    - '\bpython'
+    - 'back[\s-]?end'
+    - '\bnode\.?js\b'
+    - 'full[\s-]?stack'
+
+  stop_any:                     # any match drops the job
+    # seniority
+    - 'head of'
+    - '\bdirector\b'
+    - '\bprincipal\b'
+    - '\bstaff\b'
+    - '\bvp\b'
+    - '\bintern'
+    - 'стаж[её]р'
+    - '\bjunior\b'
+    - 'джун'
+    # wrong role
+    - 'data analyst'
+    - 'аналитик'
+    - '\bbi\b'
+    - '\bqa\b'
+    - 'тестировщик'
+    - '\bsales\b'
+    - 'продаж'
+    - 'recruiter'
+    - 'product manager'
+    - 'designer'
+    - '\bios\b'
+    - 'android'
+    - 'front[\s-]?end'
+    - '\b1[сc]\b'               # 1С, Cyrillic or Latin "с"
+    - 'research scientist'
+    - '\bseo\b'
+
+description:
+  ai_any:                       # used by title.backend_with_ai
+    - '\bai\b'
+    - '\bllm'
+    - 'openai'
+    - '\bgpt'
+    - '\brag\b'
+    - 'embedding'
+    - '\bagent'
+    - 'нейросет'
+    - '\bии\b'
+
+  stop_any:                     # strict phrases, low false-positive risk
+    - 'только офис'
+    - 'в офисе 5/5'
+    - 'office only'
+    - 'on-site only'
+    - 'us citizens only'
+    - 'security clearance'
+    - 'w-2 only'

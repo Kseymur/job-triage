@@ -1,0 +1,49 @@
+# Reading the vacancy's own page when a Telegram post links one (src/job_triage/fetch/page.py).
+# The link comes from an untrusted post, so every request is checked against these rules,
+# and so is every redirect hop.
+
+# Never requested. An entry matches the host and its subdomains; "host/path" matches only
+# URLs under that path.
+denied_hosts:
+  # Platforms whose pages must not be requested by script (CLAUDE.md rule 5),
+  # with their regional domains and link shorteners.
+  - hh.ru
+  - hh.kz
+  - hh.uz
+  - linkedin.com
+  - lnkd.in
+  - career.habr.com
+  # Telegram: a link to another post or account is not a vacancy page.
+  - t.me
+  - telegram.me
+  # Application forms: nothing to read, and a form is never requested by the system.
+  - forms.gle
+  - docs.google.com/forms
+  - forms.yandex.ru
+  - forms.yandex.com
+  - typeform.com
+  - tally.so
+
+user_agent: "Mozilla/5.0 (compatible; job-page-reader/1.0)"   # generic, no personal data (rule 7)
+timeout_seconds: 15
+max_redirects: 5
+max_bytes: 2000000        # larger responses are dropped
+
+# Main text shorter than this means the page is rendered by JavaScript: one attempt with a
+# headless browser (Playwright), if enabled. Needs `uv run playwright install chromium`.
+min_text_chars: 400
+browser_enabled: true
+
+# Stored and given to the gate and the letter node: at most this many characters.
+max_text_chars: 8000
+
+# A short page containing one of these is a captcha or a login wall: status `blocked`,
+# no browser attempt, no bypass. Case-insensitive substrings of the HTML.
+wall_markers:
+  - captcha
+  - cf-challenge
+  - "just a moment"
+  - "verify you are human"
+  - "are you a robot"
+  - "вы не робот"
+  - "подтвердите, что вы не робот"

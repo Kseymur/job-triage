@@ -1,0 +1,5 @@
+applied_on,company,title,platform,apply_method,apply_target,outcome,notes
+2026-09-01,ООО «Нейро Лаб»,AI Engineer,hh,cover_letter,,no_reply,
+2026-09-03,Acme Inc,LLM Engineer,linkedin,easy_apply;questionnaire,,rejected,asked for a portfolio
+2026-09-05,Brightwave FZ-LLC,,linkedin,recruiter_inbound,,no_reply,a recruiter wrote first
+2026-09-08,Northwind,Backend Engineer (Python),company site,email,jobs@northwind.example,no_reply,

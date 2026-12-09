@@ -1,0 +1,37 @@
+# Secrets
+.env
+*.session
+*.session-journal
+token*.json
+credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Runtime output
+output/
+*.log
+evals/datasets/*.jsonl
+!evals/datasets/.gitkeep
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Personal data: start from profile.example/ and config/telegram_channels.example.yaml
+profile/
+config/telegram_channels.yaml
+data/

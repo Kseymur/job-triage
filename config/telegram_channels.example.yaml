@@ -1,0 +1,7 @@
+# Public Telegram channels with job posts, read by src/job_triage/sources/telegram.py
+# (read-only, separate reader account). Usernames without "@" or "https://t.me/".
+# Copy to config/telegram_channels.yaml and list your own channels.
+
+channels:
+  - example_jobs_channel
+  - another_jobs_channel

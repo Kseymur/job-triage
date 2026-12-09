@@ -1,0 +1,124 @@
+# Fact bank: the only source of claims and contact details for generated letters.
+# A fictional example: copy this folder to profile/ and replace everything with your own facts.
+# How to edit it: .claude/skills/edit-fact-bank/SKILL.md. How generation uses it: .claude/skills/add-llm-node/SKILL.md.
+
+version: 1
+updated: 2026-12-09
+
+contacts:                 # used verbatim in letters and ATS forms
+  name: Alex Morgan
+  headline: AI engineer
+  location: Lisbon, Portugal (GMT+0)
+  phone: "+351 210 000 000"
+  email: alex.morgan@example.com
+  github: https://github.com/example
+  linkedin: https://www.linkedin.com/in/example
+
+roles:
+  - id: role.northwind
+    title: AI Engineer
+    company: Northwind Analytics
+    location: Portugal (remote)
+    employment: contract
+    context: B2B analytics startup
+    start: 2024-03
+    end: null
+  - id: role.brightlane
+    title: Backend Engineer
+    company: Brightlane
+    location: Portugal
+    start: 2021-06
+    end: 2024-02
+
+# Things generated text must never claim, even when a fact seems to imply them.
+# Entries: {id: limit.<short_name>, text_en: "Never claim ..."}. It grows from overstatements
+# the user removes from drafts, each added only after they confirm it.
+limits:
+  - id: limit.team_lead
+    text_en: Never claim people management or a team-lead role.
+
+facts:
+  # --- Basics ---------------------------------------------------------------
+  - id: basic.summary
+    kind: basic
+    status: confirmed
+    tags: [summary]
+    text_en: AI engineer with about 5 years in backend development, the last 2 of them building production LLM features.
+    text_ru: AI-инженер, около 5 лет в бэкенд-разработке, последние 2 года делаю LLM-функции в продакшене.
+  - id: basic.location
+    kind: basic
+    status: confirmed
+    tags: [logistics]
+    text_en: Based in Lisbon, Portugal (GMT+0); works remotely as an independent contractor.
+    text_ru: Живу в Лиссабоне (GMT+0), работаю удалённо как независимый подрядчик.
+  - id: basic.languages
+    kind: basic
+    status: confirmed
+    tags: [languages]
+    text_en: English (C1), Russian (B2), Portuguese (B1).
+
+  # --- Northwind Analytics --------------------------------------------------
+  - id: northwind.rag_search
+    kind: experience
+    role: role.northwind
+    status: confirmed
+    tags: [llm, rag, search]
+    text_en: Built a RAG search over customer reports with PostgreSQL and pgvector, used by the support team.
+    text_ru: Автор RAG-поиска по отчётам клиентов на PostgreSQL и pgvector; им пользуется поддержка.
+  - id: northwind.evals
+    kind: experience
+    role: role.northwind
+    status: confirmed
+    tags: [llm, evals]
+    text_en: Set up an evaluation suite for LLM answers - a labeled set of 300 questions and an LLM-as-a-judge check that runs before each prompt change; the judge's agreement with human labels rose from 0.78 to 0.91.
+  - id: northwind.cost
+    kind: metric
+    role: role.northwind
+    status: confirmed
+    tags: [llm, cost]
+    text_en: Cut monthly LLM spend by 40% (about $1,200 a month) by moving nightly summarization jobs to a batch API.
+  - id: northwind.extraction
+    kind: experience
+    role: role.northwind
+    status: confirmed
+    tags: [llm, extraction, pydantic]
+    text_en: Built structured extraction from PDF invoices with schema validation and a human review queue for low-confidence fields.
+  - id: northwind.agent_prototype
+    kind: project
+    role: role.northwind
+    status: unconfirmed       # an example of a fact that generation must not use yet
+    tags: [agents]
+    text_en: Prototyped a support agent with tool calling.
+
+  # --- Brightlane -----------------------------------------------------------
+  - id: brightlane.api
+    kind: experience
+    role: role.brightlane
+    status: confirmed
+    tags: [backend, python, api]
+    text_en: Built and maintained REST APIs in Python (FastAPI) and PostgreSQL for a B2B SaaS product.
+    text_ru: Разработка и поддержка REST API на Python (FastAPI) и PostgreSQL для B2B SaaS-продукта.
+  - id: brightlane.queues
+    kind: experience
+    role: role.brightlane
+    status: confirmed
+    tags: [backend, queues]
+    text_en: Moved report generation to background workers on a task queue, which removed request timeouts.
+
+  # --- Skills and projects --------------------------------------------------
+  - id: skill.python
+    kind: skill
+    status: confirmed
+    tags: [python]
+    text_en: Python, main language for 5 years.
+  - id: skill.typescript
+    kind: skill
+    status: confirmed
+    tags: [typescript]
+    text_en: TypeScript for internal tools and small frontends.
+  - id: project.oss_evals
+    kind: project
+    status: confirmed
+    tags: [evals, open-source]
+    url: https://github.com/example/tiny-evals
+    text_en: Maintains a small open-source library for running LLM evals from YAML files.

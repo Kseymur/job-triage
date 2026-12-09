@@ -1,0 +1,21 @@
+# Only Postgres runs in Docker; the worker and the bot run with `uv run`.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: job_triage
+      POSTGRES_PASSWORD: job_triage
+      POSTGRES_DB: job_triage
+    ports:
+      # Host port 5433: 5432 is often taken by a locally installed Postgres.
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U job_triage -d job_triage"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
